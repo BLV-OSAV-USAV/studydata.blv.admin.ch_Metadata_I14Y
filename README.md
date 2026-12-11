@@ -25,15 +25,14 @@ HARVESTER_API_URL = ""  # API endpoint
 
 ## Workflow
 
-- The frequency at which the workflow runs is defined in the `.github/workflow` files.
+- ABN runs on demand. PROD runs on Mondays at 03:00 UTC and can also be triggered manually.
 - To trigger manually, go to GitHub → Actions → [Workflow] → Run Workflow.
-- After each run, a log file is generated and uploaded as an artifact, which can be downloaded from the Actions tab.
+- When the harvester generates a log file, the workflow uploads it as an artifact available from the Actions tab, including on failed runs.
+- After a successful run on a branch, the workflow commits the timestamp and run link to `.github/harvest-status/abn.txt` or `.github/harvest-status/prod.txt` on that branch. Scheduled PROD runs push to the default branch. The branch must accept pushes from GitHub Actions.
 
-## Setting for PROD
+## I14Y environment
 
-To set up the github action workflow fpr PROD, you just need to:
-- uncomment the first line of the script `.github/workflows/harvester_prod.yml` and comment those lines in `.github/workflows/harvester_abn.yml`.
-- chose the PROD API base URL in `src/config.py`
+Each workflow sets `I14Y_ENVIRONMENT` and uses the GitHub secrets for that environment. For local runs, set `I14Y_ENVIRONMENT` to `ABN` or `PROD` and provide the corresponding `ACCESS_TOKEN`. The default for local runs is `PROD`.
 
 ## Repository Structure
 
