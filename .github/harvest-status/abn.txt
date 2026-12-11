@@ -1,0 +1,2 @@
+Last successful harvest (UTC): 2026-12-11T07:03:09Z
+Workflow run: https://github.com/BLV-OSAV-USAV/studydata.blv.admin.ch_Metadata_I14Y/actions/runs/48733106674/attempts/1
