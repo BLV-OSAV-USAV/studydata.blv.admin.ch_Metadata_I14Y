@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 3 * * 1' # Mondays at 03:00 UTC
   workflow_dispatch:
+    inputs:
+      force_update_identifier:
+        description: 'FSVO identifier to refresh regardless of the modification date'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -52,6 +57,7 @@ jobs:
       - name: Run harvester script
         env:
           I14Y_ENVIRONMENT: PROD
+          FORCE_UPDATE_IDENTIFIER: ${{ inputs.force_update_identifier }}
           ACCESS_TOKEN: ${{ steps.get-token.outputs.access_token }}
         run: python src/harvester.py
 

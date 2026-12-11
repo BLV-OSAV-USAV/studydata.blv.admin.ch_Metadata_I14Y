@@ -146,9 +146,14 @@ if __name__ == "__main__":
     unchanged_datasets = []
     failure = None
     rows = catalog['result']['rows']
+    force_update_identifier = os.environ.get('FORCE_UPDATE_IDENTIFIER', '').strip()
     print(f"Katalog: {len(rows)} Datensätze; Stichtag: {yesterday.isoformat()}")
 
+    identifier = force_update_identifier
     try:
+        if force_update_identifier and not any(row['idno'] == force_update_identifier for row in rows):
+            raise ValueError(f"FSVO-Kennung nicht im Quellkatalog gefunden: {force_update_identifier}")
+
         for row in rows:
             identifier = row['idno']
             created_date = parser.parse(row['created'])
@@ -157,7 +162,11 @@ if __name__ == "__main__":
 
             # Check existence even for source datasets older than the cutoff.
             target = find_i14y_dataset(s, identifier)
-            if target is not None and max(created_date, changed_date) <= yesterday:
+            if (
+                target is not None
+                and identifier != force_update_identifier
+                and max(created_date, changed_date) <= yesterday
+            ):
                 publish_and_register_i14y(target['id'], target)
                 unchanged_datasets.append(identifier)
                 print(f"Bereits auf I14Y vorhanden und unverändert: {identifier} (I14Y-ID: {target['id']})")
