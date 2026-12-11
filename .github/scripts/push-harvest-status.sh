@@ -13,14 +13,14 @@ for attempt in 1 2 3; do
     git switch --detach FETCH_HEAD
 
     mkdir -p "$(dirname "$status_file")"
-    printf 'Last successful harvest (UTC): %s\nWorkflow run: %s/%s/actions/runs/%s/attempts/%s\n' \
-        "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" \
+    printf 'Last harvest attempt (UTC): %s\nStatus: %s\nWorkflow run: %s/%s/actions/runs/%s/attempts/%s\n' \
+        "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" "$HARVEST_STATUS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" \
         "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$status_file"
     git add -- "$status_file"
     if git diff --cached --quiet -- "$status_file"; then
         exit 0
     fi
-    git commit -m "Record successful ${environment} harvest" -- "$status_file"
+    git commit -m "Record ${environment} harvest status" -- "$status_file"
     if git push origin "HEAD:$GITHUB_REF"; then
         exit 0
     fi

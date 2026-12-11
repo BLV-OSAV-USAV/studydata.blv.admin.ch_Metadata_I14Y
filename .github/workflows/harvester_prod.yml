@@ -63,5 +63,7 @@ jobs:
           path: harvest_log.txt
 
       - name: Commit and push harvest status
-        if: ${{ success() && github.ref_type == 'branch' }}
+        if: ${{ !cancelled() && github.ref_type == 'branch' }}
+        env:
+          HARVEST_STATUS: ${{ job.status }}
         run: bash .github/scripts/push-harvest-status.sh prod

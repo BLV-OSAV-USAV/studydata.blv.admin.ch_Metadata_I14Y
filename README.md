@@ -28,7 +28,7 @@ HARVESTER_API_URL = ""  # API endpoint
 - ABN runs on demand. PROD runs on Mondays at 03:00 UTC and can also be triggered manually.
 - To trigger manually, go to GitHub → Actions → [Workflow] → Run Workflow.
 - When the harvester generates a log file, the workflow uploads it as an artifact available from the Actions tab, including on failed runs.
-- After a successful run on a branch, the workflow commits the timestamp and run link to `.github/harvest-status/abn.txt` or `.github/harvest-status/prod.txt` on that branch. Scheduled PROD runs push to the default branch. The branch must accept pushes from GitHub Actions.
+- After a run on a branch finishes with success or failure, the workflow commits the timestamp, status, and run link to `.github/harvest-status/abn.txt` or `.github/harvest-status/prod.txt` on that branch. Scheduled PROD runs push to the default branch. The branch must accept pushes from GitHub Actions.
 
 ## I14Y environment
 
