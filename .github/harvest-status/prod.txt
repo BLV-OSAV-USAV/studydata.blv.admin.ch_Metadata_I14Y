@@ -1,3 +1,3 @@
-Last harvest attempt (UTC): 2026-12-11T07:21:23Z
+Last harvest attempt (UTC): 2026-12-11T07:25:21Z
 Status: failure
-Workflow run: https://github.com/BLV-OSAV-USAV/studydata.blv.admin.ch_Metadata_I14Y/actions/runs/48735569390/attempts/1
+Workflow run: https://github.com/BLV-OSAV-USAV/studydata.blv.admin.ch_Metadata_I14Y/actions/runs/48736131901/attempts/1
